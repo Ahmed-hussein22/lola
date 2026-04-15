@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Layla 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rose: #e8476a;
+    --deep: #c2185b;
+    --blush: #fce4ec;
+    --pink: #f48fb1;
+    --cream: #fff8f9;
+    --gold: #f9a825;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--cream);
+    font-family: 'Playfair Display', serif;
+    overflow: hidden;
+    position: relative;
+    cursor: default;
+  }
+
+  /* Soft gradient background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, #ffd6e0 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, #ffb3c6 0%, transparent 40%),
+      radial-gradient(ellipse at 60% 80%, #fce4ec 0%, transparent 50%),
+      var(--cream);
+    z-index: 0;
+  }
+
+  /* Floating hearts container */
+  #hearts-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .floating-heart {
+    position: absolute;
+    bottom: -80px;
+    animation: floatUp linear infinite;
+    opacity: 0;
+    font-size: 1.5rem;
+    filter: drop-shadow(0 0 6px rgba(232,71,106,0.4));
+  }
+
+  @keyframes floatUp {
+    0%   { transform: translateY(0) rotate(-10deg) scale(0.8); opacity: 0; }
+    10%  { opacity: 1; }
+    50%  { transform: translateY(-50vh) rotate(10deg) scale(1.1); }
+    90%  { opacity: 0.6; }
+    100% { transform: translateY(-110vh) rotate(-5deg) scale(0.9); opacity: 0; }
+  }
+
+  /* Main card */
+  .card {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  /* Big center heart */
+  .main-heart {
+    font-size: 6rem;
+    animation: heartbeat 1.4s ease-in-out infinite;
+    display: block;
+    margin-bottom: 1.5rem;
+    filter: drop-shadow(0 0 20px rgba(232,71,106,0.5));
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14%       { transform: scale(1.18); }
+    28%       { transform: scale(1); }
+    42%       { transform: scale(1.12); }
+    70%       { transform: scale(1); }
+  }
+
+  /* Decorative small hearts around */
+  .deco-hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .deco-h {
+    position: absolute;
+    font-size: 1.8rem;
+    animation: orbit 6s ease-in-out infinite;
+    opacity: 0.5;
+  }
+  .deco-h:nth-child(1) { top: 12%; left: 8%;  animation-delay: 0s;   font-size: 2.2rem; }
+  .deco-h:nth-child(2) { top: 8%;  right: 12%; animation-delay: 1s;   font-size: 1.4rem; }
+  .deco-h:nth-child(3) { top: 30%; left: 4%;  animation-delay: 2s;   font-size: 1.2rem; }
+  .deco-h:nth-child(4) { top: 20%; right: 6%; animation-delay: 0.5s; font-size: 2rem; }
+  .deco-h:nth-child(5) { bottom: 20%; left: 10%; animation-delay: 1.5s; font-size: 1.6rem; }
+  .deco-h:nth-child(6) { bottom: 15%; right: 8%;  animation-delay: 2.5s; font-size: 1.3rem; }
+
+  @keyframes orbit {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50%       { transform: translateY(-14px) rotate(5deg); }
+  }
+
+  /* Title */
+  .title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    color: var(--pink);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+
+  /* Question */
+  .question {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 5vw, 2.6rem);
+    font-style: italic;
+    color: var(--deep);
+    line-height: 1.4;
+    max-width: 600px;
+    margin-bottom: 0.5rem;
+  }
+
+  .question span {
+    color: var(--rose);
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  .subtitle {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: var(--pink);
+    margin-bottom: 2.5rem;
+  }
+
+  /* Buttons */
+  .buttons {
+    position: relative;
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .btn-yes {
+    background: linear-gradient(135deg, var(--rose), var(--deep));
+    color: white;
+    border: none;
+    padding: 0.9rem 2.8rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(194,24,91,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.05em;
+  }
+
+  .btn-yes:hover {
+    transform: scale(1.07);
+    box-shadow: 0 12px 40px rgba(194,24,91,0.5);
+  }
+
+  .btn-yes:active { transform: scale(0.97); }
+
+  .btn-no {
+    background: white;
+    color: var(--rose);
+    border: 2px solid var(--pink);
+    padding: 0.9rem 2.8rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.05em;
+    position: fixed;
+    z-index: 100;
+  }
+
+  /* Success page */
+  #success-page {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: linear-gradient(135deg, #fce4ec, #fff0f3, #ffd6e0);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    animation: fadeInPage 0.6s ease forwards;
+  }
+
+  #success-page.show { display: flex; }
+
+  @keyframes fadeInPage {
+    from { opacity: 0; transform: scale(0.95); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  .success-hearts {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    animation: popIn 0.5s ease 0.3s both;
+  }
+
+  @keyframes popIn {
+    0%   { transform: scale(0) rotate(-20deg); opacity: 0; }
+    70%  { transform: scale(1.2) rotate(5deg); }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  .success-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    color: var(--deep);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    animation: slideUp 0.6s ease 0.5s both;
+  }
+
+  .success-sub {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    color: var(--rose);
+    font-style: italic;
+    animation: slideUp 0.6s ease 0.7s both;
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+  }
+
+  /* Burst hearts on success */
+  .burst-heart {
+    position: fixed;
+    pointer-events: none;
+    font-size: 2rem;
+    animation: burst 1.2s ease forwards;
+    z-index: 1000;
+  }
+
+  @keyframes burst {
+    0%   { transform: translate(0,0) scale(0); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(1.5); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating hearts -->
+<div id="hearts-container"></div>
+
+<!-- Decorative hearts -->
+<div class="deco-hearts">
+  <span class="deco-h">🩷</span>
+  <span class="deco-h">💕</span>
+  <span class="deco-h">🌹</span>
+  <span class="deco-h">💝</span>
+  <span class="deco-h">💖</span>
+  <span class="deco-h">🩷</span>
+</div>
+
+<!-- Main card -->
+<div class="card" id="main-page">
+  <span class="main-heart">💗</span>
+
+  <p class="title">✨ A question from the heart ✨</p>
+
+  <h1 class="question">
+    Do you love me,<br>
+    <span>Layla</span>, my darling?
+  </h1>
+  <p class="subtitle">~ my heart is waiting for your answer ~</p>
+
+  <div class="buttons">
+    <button class="btn-yes" onclick="onYes()">Yes 💕</button>
+    <button class="btn-no" id="noBtn" onmouseenter="runAway()" ontouchstart="runAway()">No 🙈</button>
+  </div>
+</div>
+
+<!-- Success page -->
+<div id="success-page">
+  <div class="success-hearts">💗💗💗</div>
+  <h1 class="success-title">I knew it, Cutie! 🥰</h1>
+  <p class="success-sub">My heart knew all along you felt the same… 💕</p>
+</div>
+
+<script>
+  // --- Floating hearts ---
+  const container = document.getElementById('hearts-container');
+  const heartEmojis = ['💕','💗','💖','🩷','❤️','💝','🌹','✨'];
+
+  function spawnHeart() {
+    const h = document.createElement('span');
+    h.className = 'floating-heart';
+    h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+    const dur = 5 + Math.random() * 6;
+    h.style.animationDuration = dur + 's';
+    h.style.animationDelay = (Math.random() * 3) + 's';
+    container.appendChild(h);
+    setTimeout(() => h.remove(), (dur + 3) * 1000);
+  }
+
+  setInterval(spawnHeart, 600);
+  for (let i = 0; i < 10; i++) spawnHeart();
+
+  // --- No button runs away ---
+  const noBtn = document.getElementById('noBtn');
+  let initialized = false;
+
+  function initNoBtn() {
+    if (initialized) return;
+    initialized = true;
+    const rect = noBtn.getBoundingClientRect();
+    noBtn.style.left = rect.left + 'px';
+    noBtn.style.top  = rect.top  + 'px';
+  }
+
+  function runAway() {
+    initNoBtn();
+    const margin = 20;
+    const bw = noBtn.offsetWidth;
+    const bh = noBtn.offsetHeight;
+    const maxX = window.innerWidth  - bw - margin;
+    const maxY = window.innerHeight - bh - margin;
+    const newX = margin + Math.random() * maxX;
+    const newY = margin + Math.random() * maxY;
+    noBtn.style.transition = 'left 0.25s cubic-bezier(.34,1.56,.64,1), top 0.25s cubic-bezier(.34,1.56,.64,1)';
+    noBtn.style.left = newX + 'px';
+    noBtn.style.top  = newY + 'px';
+  }
+
+  // Also run away on click (mobile fallback)
+  noBtn.addEventListener('click', runAway);
+
+  // --- Yes button ---
+  function onYes() {
+    // burst hearts
+    for (let i = 0; i < 18; i++) {
+      const b = document.createElement('span');
+      b.className = 'burst-heart';
+      b.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      b.style.left = '50vw';
+      b.style.top  = '50vh';
+      const angle = Math.random() * 360;
+      const dist  = 100 + Math.random() * 200;
+      b.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+      b.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+      b.style.animationDelay = (Math.random() * 0.3) + 's';
+      document.body.appendChild(b);
+      setTimeout(() => b.remove(), 1500);
+    }
+
+    setTimeout(() => {
+      document.getElementById('success-page').classList.add('show');
+    }, 400);
+  }
+</script>
+</body>
+</html>
